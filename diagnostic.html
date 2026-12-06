@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>PFC Module Test</title></head>
+<body>
+<h2>PFC Module Test</h2>
+<pre id="result">Testing...</pre>
+<script type="module">
+const result = document.getElementById("result");
+
+const files = [
+  "./src/lib/format.js",
+  "./src/lib/supabase.js",
+  "./src/lib/demo-store.js",
+  "./src/lib/validators.js",
+  "./src/components/ui.js",
+  "./src/components/charts.js",
+  "./src/services/activity.service.js",
+  "./src/services/tournaments.service.js",
+  "./src/services/support.service.js",
+  "./src/services/auth.service.js",
+  "./src/services/players.service.js",
+  "./src/services/games.service.js",
+  "./src/services/wallets.service.js",
+  "./src/app/state.js",
+  "./src/app/router.js",
+  "./src/config/env.js",
+  "./src/pages/operator.page.js",
+  "./src/pages/auth.page.js",
+  "./src/pages/onboarding.page.js",
+  "./src/pages/player.page.js",
+  "./src/app/shell.js"
+];
+
+for (const file of files) {
+  try {
+    await import(file + "?test=" + Date.now());
+    result.textContent += "\nPASS: " + file;
+  } catch (error) {
+    result.textContent += "\nFAIL: " + file + "\n" + error.stack;
+  }
+}
+</script>
+</body>
+</html>

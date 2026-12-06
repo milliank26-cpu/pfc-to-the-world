@@ -14,3 +14,108 @@
 .modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px}.modal{width:min(100%,600px);max-height:min(90vh,850px);overflow:auto;background:#151a29;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:21px;box-shadow:var(--shadow)}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.modal-head h2{margin:0}.modal form{display:grid;gap:13px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.toast{position:fixed;right:20px;bottom:22px;z-index:100;background:#22283a;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:10px;padding:12px 16px;font-size:12px;max-width:min(400px,calc(100vw - 30px));animation:toast-in .2s ease}.toast-success{border-color:rgba(38,201,138,.4)}.toast-danger{border-color:rgba(255,100,124,.4)}.toast-warning{border-color:rgba(242,169,75,.4)}@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .auth-layout{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:radial-gradient(ellipse at 25% 20%,rgba(128,85,255,.16),transparent 40%),var(--bg)}.auth-visual{padding:45px clamp(28px,6vw,90px);display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line);background:linear-gradient(145deg,rgba(128,85,255,.07),transparent 60%)}.auth-brand{display:flex;align-items:center;gap:12px;font:700 11px var(--font-display);letter-spacing:.12em}.auth-hero-copy h1{font-size:clamp(54px,7vw,92px);letter-spacing:-.08em}.auth-hero-copy h1 em{font-style:normal;color:var(--cyan)}.auth-hero-copy>p:last-child{max-width:380px}.auth-foot{font-size:10px;color:var(--subtle);max-width:330px}.auth-panel{display:grid;place-items:center;padding:35px 24px}.auth-box{width:min(100%,410px)}.auth-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}.auth-top h2{font-size:27px}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#151a29;border-radius:10px;padding:4px;margin-bottom:20px}.auth-tab{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:10px;font-size:11px;font-weight:700}.auth-tab.active{background:#2b2447;color:white}.auth-footnote{font-size:9px;color:var(--subtle);margin-top:20px}.auth-content{min-width:0}/* Email-auth additions */
 .auth-footnote a,.terms-check a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.auth-extra{display:flex;justify-content:flex-end;margin-top:9px}.terms-check{align-items:flex-start;gap:9px;font-size:10px;color:var(--muted);margin:8px 0 12px}.terms-check input{margin-top:2px;accent-color:var(--violet)}.auth-box .notice{line-height:1.65}.auth-box .notice p{margin:7px 0 0}.auth-box .notice strong{overflow-wrap:anywhere}
+
+
+/* PFC RESPONSIVE NOTIFICATION SYSTEM */
+#toast-root {
+  position: fixed;
+  top: 84px;
+  right: 16px;
+  z-index: 110;
+  width: min(420px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: none;
+}
+
+#toast-root .toast {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding: 14px 14px 14px 16px;
+  pointer-events: auto;
+  background: #20283a;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .38);
+  animation: toast-in .2s ease;
+}
+
+#toast-root .toast-success {
+  border-left-color: #26c98a;
+}
+
+#toast-root .toast-danger {
+  border-left-color: #ff647c;
+}
+
+#toast-root .toast-warning {
+  border-left-color: #f2a94b;
+}
+
+#toast-root .toast-info {
+  border-left-color: #00d6e8;
+}
+
+#toast-root .toast-message {
+  flex: 1;
+  min-width: 0;
+  color: #f1f3fa;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+#toast-root .toast-close {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin: -4px -4px 0 0;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(255,255,255,.07);
+  color: #dce2f0;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#toast-root .toast-close:hover {
+  background: rgba(255,255,255,.15);
+  color: #fff;
+}
+
+@media (max-width: 800px) {
+  #toast-root {
+    top: 70px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 90px);
+    gap: 9px;
+  }
+
+  #toast-root .toast {
+    padding: 13px 12px 13px 14px;
+    border-radius: 11px;
+  }
+
+  #toast-root .toast-message {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #toast-root .toast {
+    animation: none;
+  }
+}
